@@ -7,19 +7,29 @@ Mã nguồn, kết quả thực nghiệm và lời giải kèm bài báo gửi T
 ## Nội dung kho
 
 ```
-NRP_Simulated_Annealing.ipynb     notebook duy nhất: đọc dữ liệu, bộ kiểm tra lời giải độc lập,
+NRP_Simulated_Annealing.ipynb     notebook chính: đọc dữ liệu, bộ kiểm tra lời giải độc lập,
                                   Greedy, HC, SA, mô hình MILP (HiGHS), thực nghiệm, thống kê, hình vẽ
+NRP_ChayLai_CungPhien.ipynb       chạy lại SA, HC, RR-HC và HiGHS 60 s trong CÙNG MỘT PHIÊN (phản biện vòng 2);
+                                  các hàm thuật toán chép nguyên văn từ notebook chính
+scripts/                          mã vẽ hình của bản vòng 3
 requirements.txt                  phiên bản thư viện đã dùng
 nrp_sa_experiment/                kết quả (đúng cấu trúc thư mục OUT_DIR của notebook)
 ├── results_raw.csv               thực nghiệm gốc: từng lần chạy Greedy, MILP 600 s, HC và SA 60 s × 10 lần
 ├── table_summary.csv             bảng tổng hợp thực nghiệm gốc
 ├── table_instances.csv           đặc trưng 12 tập dữ liệu
 ├── solutions/                    lịch tốt nhất của mỗi (tập, phương pháp), dạng .txt và .json
-├── figures/                      hình vẽ dùng trong bài báo
-│   ├── hinh1_so_do_thuat_toan.png          Hình 1
-│   ├── hinh2_phan_bo_gap.png               Hình 2
-│   ├── hinh3_chi_phi_theo_thoi_gian.png    Hình 3
-│   └── fig_sa_60_vs_600.png                Hình 4
+├── figures/                      hình vẽ
+│   ├── v3/hinh1_phan_bo_gap.png            Hình 1 của bản vòng 3 (đợt chạy cùng phiên)
+│   ├── v3/hinh2_hoi_tu_cung_phien.png      Hình 2 của bản vòng 3 (đợt chạy cùng phiên)
+│   ├── v3/sa_60_vs_600.png                 SA 60 s và 600 s (đợt bổ sung; số liệu ở Bảng 7)
+│   └── hinh1–3_*.png, fig_sa_60_vs_600.png  hình của bản vòng 2 (giữ để đối chiếu)
+├── rerun_same_session/           ĐỢT CHÍNH của bản vòng 3: SA, HC, RR-HC (10 lần × 60 s) và HiGHS 60 s,
+│   │                             12 tập, tuần tự, xen kẽ theo từng tập trong một phiên Colab
+│   ├── runs.csv                  từng lần chạy (kèm số vòng lặp, mã phiên, tên CPU)
+│   ├── summary.csv               tổng hợp theo tập và phương pháp
+│   ├── traces.json               chi phí tốt nhất theo thời gian của từng lần chạy
+│   ├── environment.json          cấu hình máy và phiên bản thư viện
+│   └── solutions_runs.zip        lịch trực của từng lần chạy (370 file .json)
 └── revision/                     thực nghiệm bổ sung theo ý kiến phản biện (R0–R10)
     ├── environment.json          cấu hình máy và phiên bản thư viện của lần chạy
     ├── milp_model_size.csv       số biến, số ràng buộc, số phần tử khác 0 của mô hình MILP
@@ -57,3 +67,13 @@ Google Colab (miễn phí), Intel Xeon CPU @ 2.20 GHz, 2 CPU logic, 13,6 GB RAM;
 ## Giấy phép
 
 Mã nguồn phát hành theo giấy phép MIT (xem `LICENSE`). Bộ dữ liệu thuộc về tác giả gốc (Curtois & Qu).
+
+## Bảng, hình trong bài báo (bản vòng 3) lấy từ đâu
+
+| Nội dung trong bài | Đợt chạy | File |
+|---|---|---|
+| Bảng 4, cột QHN (HiGHS 600 s) | đợt đầu | `results_raw.csv` |
+| Bảng 4 cột HC; Bảng 5; Bảng 7 cột HiGHS 60 s, RR-HC; Bảng 8 dòng SA; Hình 1, 2 | đợt chính (cùng phiên) | `rerun_same_session/` |
+| Bảng 6; Bảng 7 cột SA 60 s†, 600 s†; Bảng 8 dòng cận dưới | đợt bổ sung | `revision/` |
+
+Mọi phép so sánh giữa các phương pháp chỉ dùng số liệu trong cùng một đợt chạy.

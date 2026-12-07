@@ -1,0 +1,16 @@
+[
+  {
+    "session_id": "5ecc0325",
+    "started": "2026-12-02T08:33:58",
+    "cpu": "AMD EPYC 7B12",
+    "logical_cpus": 2,
+    "ram_gb": 13.6,
+    "os": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "scipy": "1.16.3",
+    "pandas": "2.2.3",
+    "highs_in_scipy": "1.8.0",
+    "mode": "tuần tự, một tiến trình; SA/HC/RR-HC đơn luồng (Python thuần); HiGHS qua scipy.optimize.milp, luồng mặc định"
+  }
+]
