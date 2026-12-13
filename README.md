@@ -7,19 +7,29 @@ Mã nguồn, kết quả thực nghiệm và lời giải kèm bài báo gửi T
 ## Nội dung kho
 
 ```
-NRP_Simulated_Annealing.ipynb     notebook duy nhất: đọc dữ liệu, bộ kiểm tra lời giải độc lập,
+NRP_Simulated_Annealing.ipynb     notebook chính: đọc dữ liệu, bộ kiểm tra lời giải độc lập,
                                   Greedy, HC, SA, mô hình MILP (HiGHS), thực nghiệm, thống kê, hình vẽ
+NRP_ChayLai_CungPhien.ipynb       chạy lại SA, HC, RR-HC và HiGHS 60 s trong CÙNG MỘT PHIÊN (phản biện vòng 2);
+                                  các hàm thuật toán chép nguyên văn từ notebook chính
+scripts/                          mã vẽ hình của bản vòng 3
 requirements.txt                  phiên bản thư viện đã dùng
 nrp_sa_experiment/                kết quả (đúng cấu trúc thư mục OUT_DIR của notebook)
 ├── results_raw.csv               thực nghiệm gốc: từng lần chạy Greedy, MILP 600 s, HC và SA 60 s × 10 lần
 ├── table_summary.csv             bảng tổng hợp thực nghiệm gốc
 ├── table_instances.csv           đặc trưng 12 tập dữ liệu
 ├── solutions/                    lịch tốt nhất của mỗi (tập, phương pháp), dạng .txt và .json
-├── figures/                      hình vẽ dùng trong bài báo
-│   ├── hinh1_so_do_thuat_toan.png          Hình 1
-│   ├── hinh2_phan_bo_gap.png               Hình 2
-│   ├── hinh3_chi_phi_theo_thoi_gian.png    Hình 3
-│   └── fig_sa_60_vs_600.png                Hình 4
+├── figures/                      hình vẽ
+│   ├── v3/hinh1_phan_bo_gap.png            Hình 1 của bản vòng 3 (đợt chạy cùng phiên)
+│   ├── v3/hinh2_hoi_tu_cung_phien.png      Hình 2 của bản vòng 3 (đợt chạy cùng phiên)
+│   ├── v3/sa_60_vs_600.png                 SA 60 s và 600 s (đợt bổ sung; số liệu ở Bảng 7)
+│   └── các file .png còn lại          hình của các bản trước (giữ để đối chiếu, không dùng trong bản vòng 3)
+├── rerun_same_session/           ĐỢT CHÍNH của bản vòng 3: SA, HC, RR-HC (10 lần × 60 s) và HiGHS 60 s,
+│   │                             12 tập, tuần tự, xen kẽ theo từng tập trong một phiên Colab
+│   ├── runs.csv                  từng lần chạy (kèm số vòng lặp, mã phiên, tên CPU)
+│   ├── summary.csv               tổng hợp theo tập và phương pháp
+│   ├── traces.json               chi phí tốt nhất theo thời gian của từng lần chạy
+│   ├── environment.json          cấu hình máy và phiên bản thư viện
+│   └── solutions_runs.zip        lịch trực của từng lần chạy (370 file .json)
 └── revision/                     thực nghiệm bổ sung theo ý kiến phản biện (R0–R10)
     ├── environment.json          cấu hình máy và phiên bản thư viện của lần chạy
     ├── milp_model_size.csv       số biến, số ràng buộc, số phần tử khác 0 của mô hình MILP
@@ -42,7 +52,15 @@ Nurse Rostering Benchmark Instances (Curtois, T., & Qu, R., 2014), lưu trữ t�
 
 ## Môi trường đã dùng
 
-Google Colab (miễn phí), Intel Xeon CPU @ 2.20 GHz, 2 CPU logic, 13,6 GB RAM; Python 3.13.18, NumPy 2.1.3, SciPy 1.16.3, pandas 2.2.3. HiGHS được gọi qua `scipy.optimize.milp` với thiết lập luồng mặc định; đây là HiGHS 1.8.0 đi kèm SciPy 1.16.3. Trường `highs` trong `environment.json` (1.15.1) là phiên bản gói `highspy` cài riêng trên máy, không được dùng trong thực nghiệm. SA và HC viết bằng Python thuần, chạy đơn luồng. Chi tiết trong `nrp_sa_experiment/revision/environment.json`.
+Thực nghiệm gồm ba đợt, đều chạy trên Google Colab (miễn phí, 2 CPU logic, 13,6 GB RAM), SciPy 1.16.3; HiGHS được gọi qua `scipy.optimize.milp` với thiết lập luồng mặc định (HiGHS 1.8.0 đi kèm SciPy 1.16.3). SA, HC và RR-HC viết bằng Python thuần, chạy đơn luồng.
+
+| Đợt | Thư mục | CPU | Python, NumPy |
+|---|---|---|---|
+| Đợt chính (cùng phiên, 02/12/2026) | `rerun_same_session/` | AMD EPYC 7B12 | Python 3.13.18, NumPy 2.4.6 |
+| Đợt bổ sung | `revision/` | Intel Xeon CPU @ 2.20 GHz | Python 3.13.18, NumPy 2.1.3 |
+| Đợt đầu | `results_raw.csv` | không ghi lại | không ghi lại |
+
+Chi tiết trong file `environment.json` của từng thư mục. Trường `highs` trong `revision/environment.json` (1.15.1) là phiên bản gói `highspy` cài riêng trên máy, không được dùng trong thực nghiệm. `requirements.txt` ghi phiên bản của đợt bổ sung; đợt chính dùng NumPy 2.4.6 có sẵn trên Colab.
 
 ## Chạy lại
 
@@ -52,8 +70,20 @@ Google Colab (miễn phí), Intel Xeon CPU @ 2.20 GHz, 2 CPU logic, 13,6 GB RAM;
 
 **Lưu ý về tái lập:** SA làm nguội theo thời gian thực, nên cùng seed trên máy nhanh hơn hoặc chậm hơn sẽ thực hiện số bước lặp khác nhau và cho kết quả hơi khác. Không chạy song song nhiều thực nghiệm trên cùng máy. Mọi lịch trả về đều được kiểm tra lại bằng hàm `evaluate()` viết độc lập với hàm đánh giá dùng trong tìm kiếm.
 
-`traces.json` (đường hội tụ) của thực nghiệm gốc không được lưu giữ, nên Hình 3 chỉ có ở dạng ảnh; đường hội tụ và tỷ lệ lần chạy khả thi theo thời gian được vẽ từ dữ liệu R3–R4 (`traces_sa_budget.json`, hình `figures/fig_sa_60_vs_600.png`).
+Đường hội tụ của đợt đầu không được lưu giữ. Hình 2 của bản vòng 3 (đường hội tụ và tỷ lệ lần chạy khả thi theo thời gian của SA, HC, RR-HC) được vẽ từ `rerun_same_session/traces.json` bằng `scripts/ve_hinh2_hoi_tu.py`.
 
 ## Giấy phép
 
 Mã nguồn phát hành theo giấy phép MIT (xem `LICENSE`). Bộ dữ liệu thuộc về tác giả gốc (Curtois & Qu).
+
+## Bảng, hình trong bài báo (bản vòng 3) lấy từ đâu
+
+| Nội dung trong bài | Đợt chạy | File |
+|---|---|---|
+| Bảng 2 (kích thước mô hình quy hoạch nguyên) | đợt bổ sung | `revision/milp_model_size.csv` |
+| Bảng 4 cột QHN (HiGHS 600 s); Bảng 8 dòng QHN; số liệu SA đợt đầu (115/120 lần khả thi) nêu ở mục 4.2 và 5 | đợt đầu | `results_raw.csv` |
+| Bảng 4 cột HC; Bảng 5; Bảng 7 cột HiGHS 60 s, RR-HC; Bảng 8 dòng SA; Hình 1, 2 | đợt chính (cùng phiên) | `rerun_same_session/` |
+| Bảng 6; Bảng 7 cột SA 60 s†, 600 s†; Bảng 8 dòng cận dưới | đợt bổ sung | `revision/` |
+| Bảng 7 cột MNSA‡ | kết quả đã công bố | Zanazzo (2026), Bảng 4.2 |
+
+Các phép so sánh cùng giới hạn thời gian chỉ dùng số liệu trong một đợt; bảng gộp nhiều đợt ghi nguồn từng cột, dòng.
