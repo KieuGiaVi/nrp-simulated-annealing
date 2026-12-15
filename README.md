@@ -82,7 +82,7 @@ Mã nguồn phát hành theo giấy phép MIT (xem `LICENSE`). Bộ dữ liệu 
 |---|---|---|
 | Bảng 2 (kích thước mô hình quy hoạch nguyên) | đợt bổ sung | `revision/milp_model_size.csv` |
 | Bảng 4 cột QHN (HiGHS 600 s); Bảng 8 dòng QHN; số liệu SA đợt đầu (115/120 lần khả thi) nêu ở mục 4.2 và 5 | đợt đầu | `results_raw.csv` |
-| Bảng 4 cột HC; Bảng 5; Bảng 7 cột HiGHS 60 s, RR-HC; Bảng 8 dòng SA; Hình 1, 2 | đợt chính (cùng phiên) | `rerun_same_session/` |
+| Bảng 4 cột HC; Bảng 5; Bảng 7 cột HiGHS 60 s, RR-HC 60 s, SA 60 s; Bảng 8 dòng SA; Hình 1, 2 | đợt chính (cùng phiên) | `rerun_same_session/` |
 | Bảng 6; Bảng 7 cột SA 60 s†, 600 s†; Bảng 8 dòng cận dưới | đợt bổ sung | `revision/` |
 | Bảng 7 cột MNSA‡ | kết quả đã công bố | Zanazzo (2026), Bảng 4.2 |
 
